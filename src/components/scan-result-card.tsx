@@ -4,7 +4,7 @@
 import Image from 'next/image';
 import { Calendar, Package, Clock, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader } from '@/components/ui/card';
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import type { CalculateExpiryDateOutput } from '@/ai/flows/calculate-expiry-date';
 
@@ -44,11 +44,6 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
             />
         </div>
       </CardContent>
-      <CardHeader className="pt-0">
-        <CardDescription className={cn(isExpired ? 'text-destructive/80' : 'text-muted-foreground')}>
-          {result.status}
-        </CardDescription>
-      </CardHeader>
       <CardContent>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <DetailItem icon={Package} label="Manufacture Date" value={result.manufactureDate} />
