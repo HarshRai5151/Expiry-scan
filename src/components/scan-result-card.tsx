@@ -33,16 +33,7 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
 
   return (
     <Card className={cn('w-full transition-all', isExpired ? 'border-destructive bg-destructive/5' : 'border-primary/50')}>
-      <CardHeader>
-        <CardTitle className={cn('flex items-center gap-2', isExpired ? 'text-destructive' : 'text-primary')}>
-          {isExpired ? <AlertTriangle /> : <CheckCircle2 />}
-          {isExpired ? <span className="font-bold">Expired</span> : <span>Not Expired</span>}
-        </CardTitle>
-        <CardDescription className={cn(isExpired ? 'text-destructive/80' : 'text-muted-foreground')}>
-          {result.status}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="pt-6 space-y-4">
         <div className="w-full aspect-video rounded-lg overflow-hidden border">
             <Image
                 src={imagePreview}
@@ -52,7 +43,17 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
                 className="object-contain w-full h-full bg-white"
             />
         </div>
-        
+      </CardContent>
+      <CardHeader className="pt-0">
+        <CardTitle className={cn('flex items-center gap-2', isExpired ? 'text-destructive' : 'text-primary')}>
+          {isExpired ? <AlertTriangle /> : <CheckCircle2 />}
+          {isExpired ? <span className="font-bold">Expired</span> : <span>Not Expired</span>}
+        </CardTitle>
+        <CardDescription className={cn(isExpired ? 'text-destructive/80' : 'text-muted-foreground')}>
+          {result.status}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <DetailItem icon={Package} label="Manufacture Date" value={result.manufactureDate} />
             <DetailItem icon={Calendar} label="Expiry Date" value={result.expiryDate} />
@@ -60,7 +61,7 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
         </div>
         
         {result.message && (
-            <div className="bg-accent text-accent-foreground/80 p-3 text-sm rounded-md border border-primary/10">
+            <div className="mt-4 bg-accent text-accent-foreground/80 p-3 text-sm rounded-md border border-primary/10">
                 <strong>AI Note:</strong> {result.message}
             </div>
         )}
@@ -75,4 +76,3 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
     </Card>
   );
 }
-
