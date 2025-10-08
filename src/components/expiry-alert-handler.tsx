@@ -15,7 +15,13 @@ export default function ExpiryAlertHandler({ result }: ExpiryAlertHandlerProps) 
   const hasAlerted = useRef(false);
 
   useEffect(() => {
-    if (!result || !result.status.toLowerCase().includes('expired') || hasAlerted.current) {
+    if (!result || hasAlerted.current) {
+      return;
+    }
+
+    const isExpired = result.status.toLowerCase().includes('expired');
+
+    if (!isExpired) {
       return;
     }
 
