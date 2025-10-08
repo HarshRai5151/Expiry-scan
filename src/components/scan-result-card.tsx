@@ -2,9 +2,9 @@
 'use client';
 
 import Image from 'next/image';
-import { AlertTriangle, CheckCircle2, Calendar, Package, Clock, RotateCcw } from 'lucide-react';
+import { Calendar, Package, Clock, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import type { CalculateExpiryDateOutput } from '@/ai/flows/calculate-expiry-date';
 
@@ -45,10 +45,6 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
         </div>
       </CardContent>
       <CardHeader className="pt-0">
-        <CardTitle className={cn('flex items-center gap-2', isExpired ? 'text-destructive' : 'text-primary')}>
-          {isExpired ? <AlertTriangle /> : <CheckCircle2 />}
-          {isExpired ? <span className="font-bold">Expired</span> : <span>Not Expired</span>}
-        </CardTitle>
         <CardDescription className={cn(isExpired ? 'text-destructive/80' : 'text-muted-foreground')}>
           {result.status}
         </CardDescription>
