@@ -8,6 +8,12 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/componen
 import { cn } from '@/lib/utils';
 import type { CalculateExpiryDateOutput } from '@/ai/flows/calculate-expiry-date';
 
+type ScanResultCardProps = {
+    result: CalculateExpiryDateOutput;
+    imagePreview: string;
+    onReset: () => void;
+};
+
 const DetailItem = ({ icon: Icon, label, value }: { icon: React.ElementType, label: string, value?: string }) => {
     if (!value) return null;
     return (
@@ -27,13 +33,7 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
 
   return (
     <Card className={cn('w-full transition-all', isExpired ? 'border-destructive bg-destructive/5' : 'border-primary/50 bg-primary/5')}>
-      <CardHeader className="pt-6">
-        <CardTitle className={cn("flex items-center gap-2", isExpired ? "text-destructive" : "text-primary")}>
-            {isExpired ? <XCircle /> : <BadgeCheck />}
-            {isExpired ? 'Product Expired' : 'Product is Fresh'}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 pt-6">
         <div className="w-full aspect-video rounded-lg overflow-hidden border">
             <Image
                 src={imagePreview}
