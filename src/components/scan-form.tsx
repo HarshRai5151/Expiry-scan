@@ -71,7 +71,7 @@ export default function ScanForm({ isPending, imagePreview, onFileChange, onSubm
                 <div className="text-center p-4 text-muted-foreground">
                   <Camera className="mx-auto h-12 w-12 mb-2" />
                   <p className="font-semibold">Tap to open camera or upload</p>
-                  <p className="text-xs">Max file size: 4MB</p>
+                  <p className="text-xs">Max file size: 10MB</p>
                 </div>
               )}
             </div>

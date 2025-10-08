@@ -23,11 +23,11 @@ export default function ExpiryScanner() {
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     if (file) {
-      if (file.size > 4 * 1024 * 1024) { // 4MB limit
+      if (file.size > 10 * 1024 * 1024) { // 10MB limit
         toast({
           variant: 'destructive',
           title: 'Image too large',
-          description: 'Please upload an image smaller than 4MB.',
+          description: 'Please upload an image smaller than 10MB.',
         });
         return;
       }
