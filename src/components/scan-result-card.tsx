@@ -2,9 +2,9 @@
 'use client';
 
 import Image from 'next/image';
-import { Calendar, Package, Clock, RotateCcw, BadgeCheck, XCircle } from 'lucide-react';
+import { Calendar, Package, Clock, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import type { CalculateExpiryDateOutput } from '@/ai/flows/calculate-expiry-date';
 
@@ -33,7 +33,9 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
 
   return (
     <Card className={cn('w-full transition-all', isExpired ? 'border-destructive bg-destructive/5' : 'border-primary/50 bg-primary/5')}>
-      <CardContent className="space-y-4 pt-6">
+      <CardHeader>
+      </CardHeader>
+      <CardContent className="space-y-4 pt-0">
         <div className="w-full aspect-video rounded-lg overflow-hidden border">
             <Image
                 src={imagePreview}
@@ -43,17 +45,18 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
                 className="object-contain w-full h-full bg-white"
             />
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <DetailItem icon={Package} label="Manufacture Date" value={result.manufactureDate} />
-            <DetailItem icon={Calendar} label="Expiry Date" value={result.expiryDate} />
-            <DetailItem icon={Clock} label="Current Date" value={result.currentDate} />
-        </div>
         
         {result.status && (
              <div className={cn("text-center font-semibold p-3 rounded-md", isExpired ? 'bg-destructive/10 text-destructive' : 'bg-primary/10 text-primary-foreground')}>
                 {result.status}
             </div>
         )}
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <DetailItem icon={Package} label="Manufacture Date" value={result.manufactureDate} />
+            <DetailItem icon={Calendar} label="Expiry Date" value={result.expiryDate} />
+            <DetailItem icon={Clock} label="Current Date" value={result.currentDate} />
+        </div>
 
         {result.message && (
             <div className="mt-4 bg-accent text-accent-foreground/80 p-3 text-sm rounded-md border border-primary/10">
