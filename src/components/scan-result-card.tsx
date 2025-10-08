@@ -2,9 +2,9 @@
 'use client';
 
 import Image from 'next/image';
-import { Calendar, Package, Clock, RotateCcw } from 'lucide-react';
+import { Calendar, Package, Clock, RotateCcw, ShieldCheck, ShieldX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import type { CalculateExpiryDateOutput } from '@/ai/flows/calculate-expiry-date';
 
@@ -32,11 +32,9 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
   const isExpired = result.status.toLowerCase().includes('expired');
 
   return (
-    <Card className={cn('w-full transition-all', isExpired ? 'border-destructive bg-destructive/5' : 'border-primary/50 bg-primary/5')}>
-      <CardHeader>
-      </CardHeader>
-      <CardContent className="space-y-4 pt-0">
-        <div className="w-full aspect-video rounded-lg overflow-hidden border">
+    <Card className={cn('w-full transition-all', isExpired ? 'border-destructive bg-destructive/5' : 'border-emerald-500 bg-emerald-500/5')}>
+      <CardContent className="space-y-4">
+        <div className="w-full aspect-video rounded-lg overflow-hidden border mt-6">
             <Image
                 src={imagePreview}
                 alt="Scanned product"
@@ -47,7 +45,13 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
         </div>
         
         {result.status && (
-             <div className={cn("text-center font-semibold p-3 rounded-md", isExpired ? 'bg-destructive/10 text-destructive' : 'bg-primary/10 text-primary-foreground')}>
+             <div className={cn(
+                "text-center font-semibold p-3 rounded-md flex items-center justify-center gap-2", 
+                isExpired 
+                    ? 'bg-destructive/10 text-destructive' 
+                    : 'bg-emerald-500/10 text-emerald-700'
+                )}>
+                {isExpired ? <ShieldX /> : <ShieldCheck />}
                 {result.status}
             </div>
         )}
@@ -74,3 +78,4 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
     </Card>
   );
 }
+
