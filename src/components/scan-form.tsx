@@ -6,7 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import Image from 'next/image';
-import { Camera, ScanLine, Image as ImageIcon } from 'lucide-react';
+import { Camera, Upload, ScanLine } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -27,7 +27,8 @@ type ScanFormProps = {
 };
 
 export default function ScanForm({ isPending, imagePreview, onFileChange, onSubmit }: ScanFormProps) {
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+  const uploadInputRef = useRef<HTMLInputElement>(null);
 
   const form = useForm<z.infer<typeof scanFormSchema>>({
     resolver: zodResolver(scanFormSchema),
@@ -36,10 +37,6 @@ export default function ScanForm({ isPending, imagePreview, onFileChange, onSubm
       bestBeforeDuration: '',
     },
   });
-
-  const handleUploadClick = () => {
-    fileInputRef.current?.click();
-  };
 
   return (
     <Card className="w-full">
@@ -54,10 +51,9 @@ export default function ScanForm({ isPending, imagePreview, onFileChange, onSubm
           <CardContent className="space-y-6">
             <div
               className={cn(
-                'w-full aspect-video rounded-lg border-2 border-dashed flex flex-col justify-center items-center cursor-pointer transition-colors hover:border-primary/80 hover:bg-accent',
+                'w-full aspect-video rounded-lg border-2 border-dashed flex flex-col justify-center items-center transition-colors',
                 imagePreview ? 'border-primary' : 'border-border'
               )}
-              onClick={handleUploadClick}
             >
               {imagePreview ? (
                 <Image
@@ -68,22 +64,38 @@ export default function ScanForm({ isPending, imagePreview, onFileChange, onSubm
                   className="object-contain w-full h-full rounded-md"
                 />
               ) : (
-                <div className="text-center p-4 text-muted-foreground">
-                  <Camera className="mx-auto h-12 w-12 mb-2" />
-                  <p className="font-semibold">Tap to open camera or upload</p>
-                  <p className="text-xs">Max file size: 10MB</p>
+                <div className="text-center p-4 text-muted-foreground flex flex-col items-center justify-center gap-4 w-full">
+                    <div className="flex flex-col sm:flex-row gap-4 w-full max-w-xs">
+                        <Button type="button" variant="outline" className="w-full" onClick={() => cameraInputRef.current?.click()}>
+                            <Camera /> Use Camera
+                        </Button>
+                        <Button type="button" variant="outline" className="w-full" onClick={() => uploadInputRef.current?.click()}>
+                            <Upload /> Upload Image
+                        </Button>
+                    </div>
+                  <p className="text-xs mt-2">Max file size: 10MB</p>
                 </div>
               )}
             </div>
+
             <input
               type="file"
               accept="image/*"
               capture="environment"
-              ref={fileInputRef}
+              ref={cameraInputRef}
+              onChange={onFileChange}
+              className="hidden"
+              aria-label="Use camera"
+            />
+             <input
+              type="file"
+              accept="image/*"
+              ref={uploadInputRef}
               onChange={onFileChange}
               className="hidden"
               aria-label="Upload product image"
             />
+
             <div className="grid md:grid-cols-2 gap-4">
               <FormField
                 control={form.control}
