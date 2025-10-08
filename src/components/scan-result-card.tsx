@@ -36,7 +36,7 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
       <CardHeader>
         <CardTitle className={cn('flex items-center gap-2', isExpired ? 'text-destructive' : 'text-primary')}>
           {isExpired ? <AlertTriangle /> : <CheckCircle2 />}
-          {isExpired ? 'Product Expired' : 'Product is Fresh'}
+          {isExpired ? <span className="font-bold">Expired</span> : <span>Not Expired</span>}
         </CardTitle>
         <CardDescription className={cn(isExpired ? 'text-destructive/80' : 'text-muted-foreground')}>
           {result.status}
@@ -75,3 +75,4 @@ export default function ScanResultCard({ result, imagePreview, onReset }: ScanRe
     </Card>
   );
 }
+
